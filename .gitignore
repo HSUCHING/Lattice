@@ -45,3 +45,6 @@ next-env.d.ts
 packages/radix-ui/css/generated/*.css
 packages/base-ui/css/generated/*.css
 packages/openapi/css/generated/*.css
+
+# local reference clones
+references/GitNexus/

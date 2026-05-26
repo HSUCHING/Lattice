@@ -8,7 +8,7 @@ import type {
   ShikiTransformerContext,
   ShikiTransformerContextCommon,
 } from 'shiki';
-import { ShikiError } from 'shiki/core';
+import { ShikiError, type HighlighterCore } from 'shiki/core';
 import {
   createTransformerFactory,
   rendererRich,
@@ -23,6 +23,10 @@ export type { TwoslashTypesCache };
 export type TransformerTwoslashOptions = TransformerTwoslashIndexOptions;
 
 let cachedInstance: TwoslashInstance | undefined;
+
+type FumadocsShikiMeta = {
+  _fd_postprocess?: ((ctx: { highlighter: HighlighterCore }) => Promise<void>)[];
+};
 
 // This is highly inspired by https://github.com/shikijs/shiki/blob/main/packages/vitepress-twoslash
 /**
@@ -160,8 +164,9 @@ function renderMarkdown(this: ShikiTransformerContextCommon, md: string): Elemen
             const def = defaultHandlers.code(state, node);
 
             if (e instanceof ShikiError) {
-              this.meta._fd_postprocess ??= [];
-              this.meta._fd_postprocess.push(async ({ highlighter }) => {
+              const meta = this.meta as typeof this.meta & FumadocsShikiMeta;
+              meta._fd_postprocess ??= [];
+              meta._fd_postprocess.push(async ({ highlighter }) => {
                 await highlighter.loadLanguage(lang as never);
                 Object.assign(def, onCode(lang, node));
               });

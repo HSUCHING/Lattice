@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0.1",
+  "project": {
+    "id": "rxdocs",
+    "name": "rxdocs"
+  },
+  "sources": [
+    {
+      "type": "readme",
+      "path": "./README.md",
+      "mount": "/"
+    },
+    {
+      "type": "markdown",
+      "path": "./docs",
+      "mount": "/docs"
+    }
+  ],
+  "navigation": {
+    "mode": "auto"
+  },
+  "search": {
+    "enabled": true
+  },
+  "llm": {
+    "include": true
+  }
+}

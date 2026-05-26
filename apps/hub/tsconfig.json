@@ -1,0 +1,16 @@
+{
+  "extends": "tsconfig/nextjs.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"],
+      "@/ui/cn": ["../../packages/twoslash/src/ui/cn.ts"],
+      "fumadocs-twoslash": ["../../packages/twoslash/src/index.ts"],
+      "fumadocs-twoslash/cache-fs": ["../../packages/twoslash/src/cache-fs.ts"],
+      "fumadocs-twoslash/ui": ["../../packages/twoslash/src/ui/index.ts"],
+      "@rxdocs/document-model": ["../../packages/rxdocs-document-model/src/index.ts"],
+      "@rxdocs/protocol": ["../../packages/rxdocs-protocol/src/index.ts"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

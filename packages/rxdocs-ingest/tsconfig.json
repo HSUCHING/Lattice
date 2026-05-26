@@ -1,0 +1,16 @@
+{
+  "extends": "tsconfig/base.json",
+  "compilerOptions": {
+    "paths": {
+      "@rxdocs/document-model": ["../rxdocs-document-model/src/index.ts"],
+      "@rxdocs/protocol": ["../rxdocs-protocol/src/index.ts"]
+    },
+    "types": ["node"],
+    "lib": ["ESNext"],
+    "module": "ESNext",
+    "target": "ES2022",
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
